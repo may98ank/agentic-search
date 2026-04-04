@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Topic search — CIIR</title>
+    <meta name="description" content="Topic search with structured entities and source citations." />
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <h1>Agentic search</h1>
+        <p class="hero__lede">
+          Agentic Search for Grounded Entity Discovery. Type a topic, get a table of entities,
+          then inspect where each supported value came from.
+        </p>
+        <div class="hero__meta" id="system-meta">
+          <span class="pill">Loading…</span>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="query-panel">
+          <form id="search-form" class="query-form">
+            <label class="field">
+              <span class="field__label">Query</span>
+              <textarea
+                id="query-input"
+                name="query"
+                rows="3"
+                maxlength="300"
+                placeholder="e.g. AI startups in healthcare"
+                required
+              ></textarea>
+            </label>
+
+            <div class="query-form__row">
+              <label class="field field--compact">
+                <span class="field__label">Max rows</span>
+                <input
+                  id="max-results-input"
+                  name="max_results"
+                  type="number"
+                  min="1"
+                  max="20"
+                  value="5"
+                  required
+                />
+              </label>
+
+              <button id="submit-button" class="primary-button" type="submit">Search</button>
+            </div>
+          </form>
+
+          <div class="preset-strip">
+            <button class="preset-pill" data-query="AI startups in healthcare">
+              AI startups in healthcare
+            </button>
+            <button class="preset-pill" data-query="top pizza places in Brooklyn">
+              top pizza places in Brooklyn
+            </button>
+            <button class="preset-pill" data-query="open source database tools">
+              open source database tools
+            </button>
+          </div>
+        </section>
+
+        <section class="results-layout">
+          <div class="results-column">
+            <div class="section-header">
+              <div>
+                <h2>Results</h2>
+              </div>
+              <div class="timings" id="timings-panel"></div>
+            </div>
+
+            <div id="status-banner" class="status-banner status-banner--idle">Idle</div>
+
+            <div class="results-summary" id="results-summary">
+              <div class="results-summary__meta" id="results-summary-meta">
+                <span class="results-summary__empty">Search something to see stats here.</span>
+              </div>
+              <div class="results-summary__actions">
+                <button id="download-json-button" class="secondary-button" type="button" disabled>
+                  Download JSON
+                </button>
+              </div>
+            </div>
+
+            <div class="results-table-shell">
+              <table class="results-table" id="results-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Website</th>
+                    <th>Location</th>
+                    <th>Description</th>
+                    <th>Confidence</th>
+                  </tr>
+                </thead>
+                <tbody id="results-body">
+                  <tr class="empty-state-row">
+                    <td colspan="7">Results show up here after you search.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+      </main>
+    </div>
+
+    <div id="source-modal" class="modal" hidden>
+      <div class="modal__backdrop" data-close-modal="true"></div>
+      <div
+        class="modal__dialog inspector-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="source-modal-title"
+      >
+        <div class="modal__header">
+          <div>
+            <h2 id="source-modal-title">Source</h2>
+            <p class="inspector__hint">Click a cell that has data to see the source.</p>
+          </div>
+          <button id="close-modal-button" class="secondary-button" type="button">
+            Close
+          </button>
+        </div>
+
+        <div id="inspector-panel" class="modal__content">
+          <p class="inspector-card__empty">Nothing selected.</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
